@@ -9,81 +9,68 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <style>
-:root{--bg:#eef4f8;--card:#fff;--ink:#0e2233;--soft:#566b7d;--line:#d8e3eb;--brand:#0b6fa8;
---ok:#14713f;--okb:#d9f3e4;--wait:#8a5a00;--waitb:#fdeec7;--bad:#b3261e;--badb:#fde3e0;--offb:#e8eef3;
---c0:#2a9d78;--c1:#39b3ea;--c2:#f2a63b}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1722;--card:#132432;--ink:#eaf3f9;--soft:#9db2c2;--line:#24394a;--brand:#6cc8f3;
---ok:#8fe3b3;--okb:#153d2a;--wait:#f6cf78;--waitb:#43340f;--bad:#ffb0a8;--badb:#4a1d1a;--offb:#1d3140}}
+:root{--bg:#eef4f8;--card:#fff;--ink:#0e2233;--soft:#566b7d;--line:#d8e3eb;--brand:#0b6fa8;--ok:#14713f;--okb:#d9f3e4;--wait:#8a5a00;--waitb:#fdeec7;--bad:#b3261e;--badb:#fde3e0;--offb:#e8eef3}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1722;--card:#132432;--ink:#eaf3f9;--soft:#9db2c2;--line:#24394a;--brand:#6cc8f3;--ok:#8fe3b3;--okb:#153d2a;--wait:#f6cf78;--waitb:#43340f;--bad:#ffb0a8;--badb:#4a1d1a;--offb:#1d3140}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding-bottom:90px}
-a{color:var(--brand)}small{display:block;color:var(--soft)}:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+a{color:var(--brand)}small{display:block;color:var(--soft)}
 button,input,select,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px}
 button,.btn{cursor:pointer;text-decoration:none;display:inline-block}
 .wa{background:#14713f;border-color:#14713f;color:#fff;font-weight:600}
 header{position:sticky;top:0;z-index:5;background:#0a2f4d;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:10px}
 header b{flex:1;font-size:17px}header small{color:#b9d8ea;font-weight:400}
-main{max-width:1150px;margin:auto;padding:18px}h2{font-size:19px;margin:28px 0 12px}
+main{max-width:1150px;margin:auto;padding:18px}h2{font-size:19px;margin:26px 0 12px}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 nav button{flex:1;max-width:150px;border:0;font-weight:600;font-size:14px;padding:9px 2px;color:var(--soft)}nav .on{background:var(--offb);color:var(--brand)}
-.hero{background:linear-gradient(120deg,#0a2f4d,#0b6fa8);color:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
-.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.15;margin:6px 0}.hero small{color:#d5ebf8}
-.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}
-.hero .line{border-color:#ffffff30}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.big{font-size:32px;font-weight:800;line-height:1.3}
-.track{height:8px;border-radius:8px;background:var(--offb);overflow:hidden;margin:8px 0}.track i{display:block;height:100%;background:var(--c1)}
+.top{border-top:5px solid var(--c)}.big{font-size:28px;font-weight:800;line-height:1.3}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}
 .tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--soft);background:var(--offb)}
 .ok{color:var(--ok);background:var(--okb)}.wait{color:var(--wait);background:var(--waitb)}.bad{color:var(--bad);background:var(--badb)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.bar input{flex:1;min-width:170px}
+.bar .on{background:#0b6fa8;border-color:#0b6fa8;color:#fff;font-weight:600}
+.track{height:8px;border-radius:8px;background:var(--offb);overflow:hidden;margin:8px 0}.track i{display:block;height:100%;background:var(--c)}
 .vid{padding:0;overflow:hidden;text-decoration:none;color:var(--ink)}.vid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.vid p{margin:0;padding:12px 14px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar input{flex:1;min-width:180px}
-.ep{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 4px}
-.dots{display:flex;gap:4px;justify-content:center}.dots i{width:10px;height:10px;border-radius:50%;background:var(--soft);opacity:.45}
-.dots .ok{background:#2fa866;opacity:1}.dots .wait{background:var(--c2);opacity:1}.dots .bad{background:#e04b3f;opacity:1}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.cal>*{min-height:62px;padding:5px 2px;border-radius:10px;font-size:13px}.cal .h{min-height:0;color:var(--soft)}
-.cal .d{color:var(--soft)}.cal button b{display:block}.cal .now{outline:2px solid var(--c1)}
+.ep{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 4px}
+.dots{display:flex;gap:4px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--soft);opacity:.45}
+.dots .ok{background:#2fa866;opacity:1}.dots .wait{background:#f2a63b;opacity:1}.dots .bad{background:#e04b3f;opacity:1}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px}
+.cal div{min-height:60px;border-radius:10px;padding:4px 1px;color:var(--soft)}.cal .h{min-height:0}.cal .now{outline:2px solid var(--brand)}
+.cal button{width:100%;padding:3px 0;margin-top:3px;border:0;border-radius:6px;font-size:12px;font-weight:600;color:#fff;background:var(--c)}
+.key{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--c)}
 .chart{display:flex;gap:8px;overflow-x:auto}.g{flex:1;min-width:40px;text-align:center;font-size:12px}
-.bars{height:180px;display:flex;align-items:flex-end;justify-content:center;gap:2px}.bars i{width:10px;border-radius:4px 4px 0 0}
-.key{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+.bars{height:170px;display:flex;align-items:flex-end;justify-content:center;gap:2px}.bars i{width:10px;border-radius:4px 4px 0 0;background:var(--c)}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:20px;width:min(460px,93vw)}dialog::backdrop{background:#04101ab0}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><b>Express Rupya Podcast<small id="mode"></small></b><button id="sync">Refresh</button></header>
 <main>
   <section id="p-home">
-    <div class="hero" id="hero"></div>
-    <h2>Overview</h2><div class="grid" id="kpi"></div>
+    <h2 style="margin-top:4px">All series</h2><div class="grid" id="cards"></div>
     <h2>To do</h2><div class="card" id="todo"></div>
     <h2>Latest videos</h2><div class="grid" id="vids"></div>
     <p><a class="btn wa" id="report" target="_blank" rel="noopener">Share report on WhatsApp</a></p>
   </section>
   <section id="p-calendar" hidden>
-    <div class="bar"><button id="prev">Previous</button><b id="cname" style="flex:1;text-align:center"></b><button id="next">Next</button></div>
-    <div class="card" style="margin-top:12px"><div class="cal" id="cal"></div></div>
-    <p><small>Dots: Himanshu Sir, Anita Ma'am, Express Rupya LinkedIn, YouTube. Green is posted, orange is scheduled, red is overdue, grey is not posted.</small></p>
+    <div class="bar"><button id="prevM">Previous</button><b id="cname" style="flex:1;text-align:center"></b><button id="nextM">Next</button></div>
+    <div class="card"><div class="cal" id="calBox"></div></div><p id="legend"></p>
   </section>
   <section id="p-episodes" hidden>
-    <div class="bar"><input id="q" placeholder="Search episode or topic" aria-label="Search">
-      <select id="month" aria-label="Month"></select>
-      <select id="st" aria-label="Status"><option value="">All status</option><option>Posted</option><option>Scheduled</option><option>Not Posted</option><option>Overdue</option></select>
-      <button id="csv">Download CSV</button></div>
+    <div class="bar pick"></div>
+    <div class="bar"><input id="q" placeholder="Search episode or topic" aria-label="Search"><select id="month" aria-label="Month"></select>
+      <select id="st" aria-label="Status"><option value="">All status</option><option>Posted</option><option>Scheduled</option><option>Not Posted</option><option>Overdue</option></select></div>
     <p id="count"></p><div class="card" id="list"></div>
   </section>
   <section id="p-team" hidden>
-    <h2>Who is posting</h2><div class="grid" id="team"></div>
-    <h2>Accounts</h2><div class="grid" id="accounts"></div>
+    <h2 style="margin-top:4px">Who is posting</h2><div class="grid" id="people"></div>
     <h2>Sheet check</h2><div class="card" id="check"></div>
   </section>
   <section id="p-stats" hidden>
-    <h2>Impressions by account</h2><div class="grid" id="totals"></div>
-    <h2>LinkedIn impressions by episode</h2><div class="card"><div class="bar" id="key" style="margin-bottom:10px"></div><div class="chart" id="chart"></div></div>
-    <h2>Top 5 episodes</h2><div class="card"><table id="top"></table></div>
-    <h2>Best topic</h2><div class="card"><table id="topics"></table></div>
-    <p><small>Readings are taken on different dates, so newer episodes have had less time to collect impressions.</small></p>
+    <div class="bar pick"></div><div class="grid" id="totals"></div>
+    <h2>LinkedIn impressions by episode</h2><div class="card"><div class="bar" id="ckey"></div><div class="chart" id="chart"></div></div>
+    <h2>Top 5 episodes</h2><div class="card" id="best"></div>
   </section>
 </main>
 <nav id="nav"><button data-p="home">Home</button><button data-p="calendar">Calendar</button><button data-p="episodes">Episodes</button><button data-p="team">Team</button><button data-p="stats">Stats</button></nav>
@@ -92,42 +79,49 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);co
 // Connect na ho to is line ki jagah apni purani chal rahi line daaliye
 const API = 'https://script.google.com/macros/s/AKfycbzMhCm3g6qB93DgOsUDe0V7ggKD0EVJDQspiqr9se4o_9SEVpExRxT3b0zSjDvLWXdulg/exec';
 
-const NAMES = ['Himanshu Sir, LinkedIn', "Anita Ma'am, LinkedIn", 'Express Rupya, LinkedIn', 'Express Rupya, YouTube'];
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SC = ['#0b6fa8', '#14713f', '#a8570b', '#6a4fb3', '#a32d5c']; // series ke rang
+const AC = ['#2a9d78', '#39b3ea', '#f2a63b', '#8b6fd6'];            // account ke rang
+const CLS = { Posted: 'ok', Scheduled: 'wait', 'Due today': 'wait', Overdue: 'bad' };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const safe = u => /^https?:\/\//i.test(u);
 const num = n => n.toLocaleString('en-IN');
-const CLS = { Posted: 'ok', Scheduled: 'wait', 'Due today': 'wait', Overdue: 'bad' };
 const tag = s => `<span class="tag ${CLS[s] || ''}">${esc(s || 'Blank')}</span>`;
 const day = (n = 0) => new Date(Date.now() + 19800000 + n * 864e5).toISOString().slice(0, 10); // India date
 const wa = t => 'https://wa.me/?text=' + encodeURIComponent(t);
+const who = n => n ? n.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()) : 'Not assigned';
 const show = a => a.late ? 'Overdue' : a.status;
-let rows = [], who = [], cal = day().slice(0, 7);
+const label = r => r.ep + (r.topic ? ': ' + r.topic : '');
+const isYT = a => /youtube/i.test(a.name);
 
-const sum = i => rows.reduce((t, r) => t + r.acc[i].n, 0);
-const li = r => r.acc[0].n + r.acc[1].n + r.acc[2].n;
-const count = (i, s) => rows.filter(r => show(r.acc[i]) === s).length;
-const nextEp = () => rows.find(r => r.iso >= day() && r.acc.some(a => a.status !== 'Posted'));
-const dots = r => `<span class="dots">${r.acc.map((a, i) => `<i class="${CLS[show(a)] || ''}" title="${NAMES[i]}: ${esc(show(a))}"></i>`).join('')}</span>`;
+let S = [], all = [], cur = 0, calMonth = day().slice(0, 7);
+const accOf = (r, i) => S[r.s].accounts[i];
+const li = r => r.acc.reduce((t, a, i) => t + (isYT(accOf(r, i)) ? 0 : a.n), 0);
+const cnt = (s, x) => s.rows.reduce((t, r) => t + r.acc.filter(a => show(a) === x).length, 0);
+const imp = s => s.rows.reduce((t, r) => t + li(r), 0);
+const nextOf = s => s.rows.find(r => r.iso >= day() && r.acc.some(a => a.status !== 'Posted'));
 
 function use(data) {
-  who = data.by.map(n => n ? n.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()) : 'Not assigned');
-  rows = data.rows;
-  rows.forEach(r => {
-    const m = /^(\d{1,2})[ -]([A-Za-z]{3})[a-z]*[ -](\d{4})$/.exec(r.date);
-    const k = m ? MON.findIndex(x => x.toLowerCase() === m[2].toLowerCase()) : -1;
-    r.iso = k < 0 ? '' : `${m[3]}-${String(k + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-    r.month = k < 0 ? 'No date' : `${MON[k]} ${m[3]}`;
-    r.acc.forEach(a => {
-      a.n = parseInt(a.views.replace(/,/g, ''), 10) || 0;
-      a.late = r.iso !== '' && r.iso < day() && a.status !== 'Posted';
+  if (!data.series) throw new Error('Apps Script mein naya Code.gs abhi deploy nahi hua hai');
+  S = data.series;
+  cur = Math.min(cur, S.length - 1);
+  S.forEach((s, k) => {
+    s.name = s.name.trim();
+    s.rows.forEach(r => {
+      const m = /^(\d{1,2})[ -]([A-Za-z]{3})[a-z]*[ -](\d{4})$/.exec(r.date);
+      const x = m ? MON.findIndex(n => n.toLowerCase() === m[2].toLowerCase()) : -1;
+      r.s = k;
+      r.iso = x < 0 ? '' : `${m[3]}-${String(x + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      r.month = x < 0 ? 'No date' : `${MON[x]} ${m[3]}`;
+      r.acc.forEach(a => {
+        a.n = parseInt(a.views.replace(/,/g, ''), 10) || 0;
+        a.late = r.iso !== '' && r.iso < day() && a.status !== 'Posted';
+      });
     });
   });
-  const old = $('month').value, nx = nextEp();
-  $('month').innerHTML = '<option value="">All months</option>' + [...new Set(rows.map(r => r.month))].map(m => `<option>${m}</option>`).join('');
-  $('month').value = old || (nx ? nx.month : '');
-  render();
+  all = S.flatMap(s => s.rows);
+  drawHome(); drawCal(); drawTeam(); choose(cur, !$('month').options.length);
 }
 
 async function load() {
@@ -138,128 +132,130 @@ async function load() {
     const raw = JSON.stringify(res.data);
     use(res.data);
     $('mode').textContent = 'Live from Google Sheet, ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-    try { localStorage.setItem('erData', raw); } catch (e) {}
+    try { localStorage.setItem('erSeries', raw); } catch (e) {}
   } catch (e) {
-    $('mode').textContent = rows.length ? 'Connect nahi hua, pichla data dikh raha hai' : 'Sheet connect nahi hui';
-    if (!rows.length) $('hero').innerHTML = `<div><h1>Data load nahi hua</h1><small>Code mein API link check kijiye, phir Refresh dabaiye.</small><small>${esc(e.message)}</small></div>`;
+    $('mode').textContent = S.length ? 'Connect nahi hua, pichla data dikh raha hai' : 'Sheet connect nahi hui';
+    if (!S.length) $('cards').innerHTML = `<div class="card"><b>Data load nahi hua</b><small>${esc(e.message)}</small><small>API link aur Apps Script ka New version check kijiye, phir Refresh dabaiye.</small></div>`;
   }
 }
 
 // Overdue, aaj ke, aur agle 2 din ke bina schedule wale posts
 function tasks() {
-  const out = [];
-  rows.forEach(r => r.acc.forEach((a, i) => {
-    const type = a.late ? 'Overdue' : r.iso === day() && a.status !== 'Posted' ? 'Due today'
-      : r.iso > day() && r.iso <= day(2) && a.status !== 'Scheduled' && a.status !== 'Posted' ? 'Not scheduled' : '';
-    if (type) out.push({ r, i, type });
-  }));
-  return out;
+  return all.flatMap(r => r.acc.map((a, i) => ({ r, i, by: who(accOf(r, i).by),
+    type: a.late ? 'Overdue' : r.iso === day() && a.status !== 'Posted' ? 'Due today'
+      : r.iso > day() && r.iso <= day(2) && a.status !== 'Scheduled' && a.status !== 'Posted' ? 'Not scheduled' : '' })))
+    .filter(t => t.type).sort((x, y) => x.r.iso.localeCompare(y.r.iso));
 }
-const taskText = t => `- ${t.r.ep} (${t.r.topic}), ${NAMES[t.i]}: ${t.type}, date ${t.r.date}`;
+const taskText = t => `- ${S[t.r.s].name} ${t.r.ep}, ${accOf(t.r, t.i).name}: ${t.type}, date ${t.r.date}`;
 
-function render() {
-  const nx = nextEp(), todo = tasks(), total = sum(0) + sum(1) + sum(2);
-  const posted = [0, 1, 2, 3].reduce((t, i) => t + count(i, 'Posted'), 0), late = todo.filter(t => t.type === 'Overdue').length;
-  const top = rows.filter(li).sort((a, b) => li(b) - li(a));
-
-  $('hero').innerHTML = nx ? `<div><small>Next episode</small><h1>${esc(nx.ep)}: ${esc(nx.topic)}</h1><small>${nx.iso === day() ? 'Today' : nx.iso === day(1) ? 'Tomorrow' : esc(nx.day)}, ${esc(nx.date)}</small></div>
-    <div>${nx.acc.map((a, i) => `<div class="line"><span>${NAMES[i]}<small>${esc(who[i])}</small></span>${tag(show(a))}</div>`).join('')}</div>` : '<h1>No upcoming episodes pending</h1>';
-
-  $('kpi').innerHTML = [['LinkedIn impressions', num(total), 'all three accounts'], ['Posts done', num(posted), `of ${num(rows.length * 4)} across 4 accounts`],
-    ['Overdue', late, late ? 'see To do below' : 'all on time'], ['Best episode', top[0] ? esc(top[0].ep) : '-', top[0] ? `${num(li(top[0]))} impressions` : 'no data yet']]
-    .map(k => `<div class="card"><small>${k[0]}</small><div class="big">${k[1]}</div><small>${k[2]}</small></div>`).join('');
-
-  $('todo').innerHTML = todo.map(t => `<div class="line"><span><b>${esc(t.r.ep)}</b> ${NAMES[t.i]}<small>${esc(who[t.i])}, ${esc(t.r.date)}</small></span>${tag(t.type)}</div>`).join('') || 'Nothing pending. All accounts are up to date.';
-
-  const vid = r => (/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/.exec(r.acc[3].link) || [])[1];
-  $('vids').innerHTML = rows.filter(r => r.acc[3].status === 'Posted' && vid(r)).slice(-4).reverse().map(r =>
-    `<a class="card vid" href="https://youtu.be/${vid(r)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${vid(r)}/mqdefault.jpg" alt="" loading="lazy"><p><b>${esc(r.ep)}: ${esc(r.topic)}</b><small>${esc(r.date)}</small></p></a>`).join('');
-
-  $('report').href = wa(`*Express Rupya Podcast Report*\nPosts done: ${posted}\nLinkedIn impressions: ${num(total)}\nOverdue: ${late}` +
-    (nx ? `\nNext: ${nx.ep}, ${nx.topic}, ${nx.date}` : '') + (todo.length ? '\n\nPending:\n' + todo.map(taskText).join('\n') : '\n\nNothing pending.'));
-
-  // Team
-  $('team').innerHTML = [...new Set(who)].map(p => {
-    const mine = [0, 1, 2, 3].filter(i => who[i] === p), t = todo.filter(x => who[x.i] === p);
-    const c = s => mine.reduce((n, i) => n + count(i, s), 0);
-    return `<div class="card"><b>${esc(p)}</b><small>${mine.map(i => NAMES[i]).join('<br>')}</small><div class="big">${c('Posted')} posted</div>
-      <p>${c('Scheduled')} scheduled, ${c('Overdue')} overdue</p>
-      ${t.length ? `<a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(`Hi${p === 'Not assigned' ? '' : ' ' + p}, yeh podcast posts pending hain:\n${t.map(taskText).join('\n')}\n\nPost hone ke baad sheet mein status aur link update kar dijiye.`))}">Send reminder (${t.length})</a>` : tag('Posted').replace('>Posted<', '>Up to date<')}</div>`;
+function drawHome() {
+  const todo = tasks();
+  $('cards').innerHTML = S.map((s, k) => {
+    const nx = nextOf(s), total = s.rows.length * s.accounts.length, done = cnt(s, 'Posted'), late = cnt(s, 'Overdue');
+    return `<div class="card top" style="--c:${SC[k % SC.length]}"><b>${esc(s.name)}</b>${s.voice ? `<small>Voice: ${esc(s.voice)}</small>` : ''}
+      <small style="margin-top:10px">Next episode</small><div class="big">${nx ? esc(nx.ep) : 'None'}</div>
+      ${nx ? `<small>${nx.topic ? esc(nx.topic) + ', ' : ''}${nx.iso === day() ? 'today' : nx.iso === day(1) ? 'tomorrow' : esc(nx.day)}, ${esc(nx.date)}</small>` : ''}
+      <div class="track"><i style="width:${total ? done / total * 100 : 0}%"></i></div>${done} of ${total} posts done
+      <div class="line"><span>LinkedIn impressions</span><b>${num(imp(s))}</b></div>
+      ${late ? `<span class="tag bad">${late} overdue</span>` : '<span class="tag ok">On time</span>'}</div>`;
   }).join('');
-  $('accounts').innerHTML = NAMES.map((n, i) => `<div class="card"><b>${n}</b><small>${esc(who[i])}</small><div class="big">${count(i, 'Posted')} / ${rows.length}</div>
-    <div class="track"><i style="width:${count(i, 'Posted') / (rows.length || 1) * 100}%"></i></div>${count(i, 'Scheduled')} scheduled, ${count(i, 'Overdue')} overdue</div>`).join('');
 
-  // Sheet check
-  const issues = [];
-  NAMES.forEach((n, i) => {
-    const seen = {}, done = rows.filter(r => r.acc[i].status === 'Posted');
-    rows.forEach(r => { const l = r.acc[i].link; if (l) (seen[l] = seen[l] || []).push(r.ep); });
-    Object.values(seen).filter(x => x.length > 1).forEach(x => issues.push(`${n}: same link in ${x.join(' and ')}`));
-    const nl = done.filter(r => !r.acc[i].link), nv = done.filter(r => !r.acc[i].n);
-    if (nl.length) issues.push(`${n}: posted but link missing in ${nl.map(r => r.ep).join(', ')}`);
-    if (nv.length) issues.push(`${n}: views missing in ${nv.length} posted episodes`);
-    if (who[i] === 'Not assigned') issues.push(`${n}: "Uploaded By" name is blank`);
-  });
-  $('check').innerHTML = issues.map(x => `<div class="line">${esc(x)}</div>`).join('') || 'No problems found in the sheet.';
+  $('todo').innerHTML = todo.map(t => `<div class="line"><span><b>${esc(S[t.r.s].name)}, ${esc(t.r.ep)}</b><small>${esc(accOf(t.r, t.i).name)}, ${esc(t.by)}, ${esc(t.r.date)}</small></span>${tag(t.type)}</div>`).join('') || 'Nothing pending in any series.';
 
-  // Stats
-  $('totals').innerHTML = NAMES.map((n, i) => `<div class="card"><small>${n}${i === 3 ? ' (views)' : ''}</small><div class="big">${sum(i) ? num(sum(i)) : 'No data'}</div></div>`).join('');
-  const on = [0, 1, 2].filter(sum), d = rows.filter(li), max = Math.max(1, ...d.flatMap(r => on.map(i => r.acc[i].n)));
-  $('key').innerHTML = on.map(i => `<span><span class="key" style="background:var(--c${i})"></span>${NAMES[i].split(',')[0]}</span>`).join('');
-  $('chart').innerHTML = d.map(r => `<div class="g" title="${esc(r.ep)}: ${on.map(i => NAMES[i].split(',')[0] + ' ' + (r.acc[i].n || 'no reading')).join(', ')}"><div class="bars">
-    ${on.map(i => `<i style="height:${r.acc[i].n / max * 100}%;background:var(--c${i})"></i>`).join('')}</div>${esc(r.ep)}</div>`).join('') || 'No impressions in the sheet yet.';
-  $('top').innerHTML = '<tr><th>Episode</th><th>Topic</th><th>Impressions</th></tr>' + top.slice(0, 5).map(r => `<tr><td>${esc(r.ep)}</td><td>${esc(r.topic)}</td><td>${num(li(r))}</td></tr>`).join('');
-  $('topics').innerHTML = '<tr><th>Topic</th><th>Average per LinkedIn post</th><th>Posts counted</th></tr>' + [...new Set(rows.map(r => r.topic))].map(t => {
-    const v = rows.filter(r => r.topic === t).flatMap(r => [0, 1, 2].map(i => r.acc[i].n)).filter(Boolean);
-    return { t, c: v.length, a: v.length ? Math.round(v.reduce((x, y) => x + y, 0) / v.length) : 0 };
-  }).sort((a, b) => b.a - a.a).map(x => `<tr><td>${esc(x.t)}</td><td>${x.a || '-'}</td><td>${x.c}</td></tr>`).join('');
+  const vids = all.map(r => {
+    const a = r.acc.find((x, i) => isYT(accOf(r, i)) && x.status === 'Posted');
+    return { r, id: a && (/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/.exec(a.link) || [])[1] };
+  }).filter(v => v.id).sort((x, y) => y.r.iso.localeCompare(x.r.iso)).slice(0, 4);
+  $('vids').innerHTML = vids.map(v => `<a class="card vid" href="https://youtu.be/${v.id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><p><b>${esc(label(v.r))}</b><small>${esc(S[v.r.s].name)}, ${esc(v.r.date)}</small></p></a>`).join('');
 
-  drawCal();
-  drawList();
+  $('report').href = wa('*Express Rupya Podcast Report*\n' + S.map(s => {
+    const nx = nextOf(s);
+    return `\n*${s.name}*\nPosts done: ${cnt(s, 'Posted')} of ${s.rows.length * s.accounts.length}\nLinkedIn impressions: ${num(imp(s))}\nOverdue: ${cnt(s, 'Overdue')}${nx ? `\nNext: ${label(nx)}, ${nx.date}` : ''}`;
+  }).join('\n') + (todo.length ? '\n\nPending:\n' + todo.map(taskText).join('\n') : '\n\nNothing pending.'));
 }
 
 function drawCal() {
-  const [y, m] = cal.split('-').map(Number), start = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7, days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const [y, m] = calMonth.split('-').map(Number);
+  const start = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7, days = new Date(Date.UTC(y, m, 0)).getUTCDate();
   $('cname').textContent = `${MON[m - 1]} ${y}`;
-  let h = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<span class="h">${x}</span>`).join('') + '<span></span>'.repeat(start);
+  let h = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<div class="h">${x}</div>`).join('') + '<div></div>'.repeat(start);
   for (let i = 1; i <= days; i++) {
-    const iso = `${cal}-${String(i).padStart(2, '0')}`, k = rows.findIndex(r => r.iso === iso), now = iso === day() ? 'now' : '';
-    h += k < 0 ? `<span class="d ${now}">${i}</span>` : `<button class="${now}" data-ep="${k}">${i}<b>${esc(rows[k].ep.replace(/\s/g, ''))}</b>${dots(rows[k])}</button>`;
+    const iso = `${calMonth}-${String(i).padStart(2, '0')}`;
+    h += `<div class="${iso === day() ? 'now' : ''}">${i}${all.map((r, k) => r.iso === iso ? `<button data-k="${k}" style="--c:${SC[r.s % SC.length]}">${esc(r.ep)}</button>` : '').join('')}</div>`;
   }
-  $('cal').innerHTML = h;
+  $('calBox').innerHTML = h;
+  $('legend').innerHTML = S.map((s, k) => `<span style="margin-right:16px"><span class="key" style="--c:${SC[k % SC.length]}"></span>${esc(s.name)}</span>`).join('');
 }
 function moveCal(n) {
-  const [y, m] = cal.split('-').map(Number);
-  cal = new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
+  const [y, m] = calMonth.split('-').map(Number);
+  calMonth = new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
   drawCal();
 }
 
-function filtered() {
-  const q = $('q').value.trim().toLowerCase(), m = $('month').value, s = $('st').value;
-  return rows.filter(r => (q ? (r.ep + ' ' + r.topic).toLowerCase().includes(q) : !m || r.month === m) &&
-    (!s || r.acc.some(a => s === 'Overdue' ? a.late : a.status === s)));
+function drawTeam() {
+  const todo = tasks(), people = {};
+  S.forEach(s => s.accounts.forEach((a, i) => {
+    const n = who(a.by), p = people[n] = people[n] || { list: [], Posted: 0, Scheduled: 0, Overdue: 0 };
+    p.list.push(`${s.name}: ${a.name}`);
+    s.rows.forEach(r => { const x = show(r.acc[i]); if (x === 'Posted' || x === 'Scheduled' || x === 'Overdue') p[x]++; });
+  }));
+  $('people').innerHTML = Object.keys(people).map(n => {
+    const p = people[n], t = todo.filter(x => x.by === n);
+    const msg = `Hi${n === 'Not assigned' ? '' : ' ' + n}, yeh podcast posts pending hain:\n${t.map(taskText).join('\n')}\n\nPost hone ke baad sheet mein status aur link update kar dijiye.`;
+    return `<div class="card"><b>${esc(n)}</b><div class="big">${p.Posted} posted</div>${p.Scheduled} scheduled, ${p.Overdue} overdue
+      <small style="margin:8px 0">${p.list.map(esc).join('<br>')}</small>
+      ${t.length ? `<a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(msg))}">Send reminder (${t.length})</a>` : '<span class="tag ok">Up to date</span>'}</div>`;
+  }).join('');
+
+  const issues = [];
+  S.forEach(s => s.accounts.forEach((a, i) => {
+    const seen = {}, n = `${s.name}, ${a.name}`;
+    s.rows.forEach(r => { const l = r.acc[i].link; if (l) (seen[l] = seen[l] || []).push(r.ep); });
+    Object.values(seen).filter(x => x.length > 1).forEach(x => issues.push(`${n}: same link in ${x.join(' and ')}`));
+    const no = s.rows.filter(r => r.acc[i].status === 'Posted' && !r.acc[i].link);
+    if (no.length) issues.push(`${n}: posted but link missing in ${no.map(r => r.ep).join(', ')}`);
+    if (!a.by) issues.push(`${n}: "Uploaded By" name is blank`);
+  }));
+  $('check').innerHTML = issues.map(x => `<div class="line">${esc(x)}</div>`).join('') || 'No problems found in the sheets.';
 }
+
+function choose(k, fresh) {
+  cur = k;
+  const s = S[k], old = $('month').value, nx = nextOf(s);
+  document.querySelectorAll('.pick').forEach(b => {
+    b.innerHTML = S.map((x, i) => `<button data-s="${i}" class="${i === k ? 'on' : ''}">${esc(x.name)}</button>`).join('');
+  });
+  $('month').innerHTML = '<option value="">All months</option>' + [...new Set(s.rows.map(r => r.month))].map(m => `<option>${m}</option>`).join('');
+  $('month').value = fresh ? (s.rows.length > 40 && nx ? nx.month : '') : old;
+  drawList(); drawStats();
+}
+
 function drawList() {
-  const list = filtered();
-  $('count').textContent = `${list.length} of ${rows.length} episodes. Tap one for details.`;
-  $('list').innerHTML = list.map(r => `<button class="ep" data-ep="${rows.indexOf(r)}"><span><b>${esc(r.ep)}</b> ${esc(r.topic)}<small>${esc(r.day)}, ${esc(r.date)}${li(r) ? `, ${num(li(r))} impressions` : ''}</small></span>${dots(r)}</button>`).join('') || 'No episodes match. Try another month or status.';
+  const s = S[cur], q = $('q').value.trim().toLowerCase(), m = $('month').value, st = $('st').value;
+  const list = s.rows.filter(r => (q ? label(r).toLowerCase().includes(q) : !m || r.month === m) &&
+    (!st || r.acc.some(a => st === 'Overdue' ? a.late : a.status === st)));
+  $('count').textContent = `${list.length} of ${s.rows.length} episodes. Tap one for details.`;
+  $('list').innerHTML = list.map(r => `<button class="ep" data-k="${all.indexOf(r)}"><span><b>${esc(label(r))}</b><small>${esc(r.day)}, ${esc(r.date)}${li(r) ? `, ${num(li(r))} impressions` : ''}</small></span>
+    <span class="dots">${r.acc.map((a, i) => `<i class="${CLS[show(a)] || ''}" title="${esc(accOf(r, i).name)}: ${esc(show(a))}"></i>`).join('')}</span></button>`).join('') || 'No episodes match. Try another month or status.';
+}
+
+function drawStats() {
+  const s = S[cur], tot = i => s.rows.reduce((t, r) => t + r.acc[i].n, 0);
+  $('totals').innerHTML = s.accounts.map((a, i) => `<div class="card"><small>${esc(a.name)}${isYT(a) ? ' (views)' : ' (impressions)'}</small><div class="big">${tot(i) ? num(tot(i)) : 'No data'}</div></div>`).join('');
+  const on = s.accounts.map((a, i) => i).filter(i => !isYT(s.accounts[i]) && tot(i)), d = s.rows.filter(li);
+  const max = Math.max(1, ...d.flatMap(r => on.map(i => r.acc[i].n)));
+  $('ckey').innerHTML = on.map(i => `<span><span class="key" style="--c:${AC[i % AC.length]}"></span>${esc(s.accounts[i].name)}</span>`).join('');
+  $('chart').innerHTML = d.map(r => `<div class="g" title="${esc(r.ep + ': ' + on.map(i => s.accounts[i].name + ' ' + (r.acc[i].n || 'no reading')).join('; '))}"><div class="bars">
+    ${on.map(i => `<i style="height:${r.acc[i].n / max * 100}%;--c:${AC[i % AC.length]}"></i>`).join('')}</div>${esc(r.ep)}</div>`).join('') || 'No impressions in this series yet.';
+  $('best').innerHTML = [...d].sort((x, y) => li(y) - li(x)).slice(0, 5).map(r => `<div class="line"><span>${esc(label(r))}<small>${esc(r.date)}</small></span><b>${num(li(r))}</b></div>`).join('') || 'No impressions in this series yet.';
 }
 
 function detail(r) {
-  $('dlg').innerHTML = `<b style="font-size:19px">${esc(r.ep)}: ${esc(r.topic)}</b><small>${esc(r.day)}, ${esc(r.date)}</small>
-    ${r.acc.map((a, i) => `<div class="line"><span>${NAMES[i]}<small>${esc(who[i])}</small><small>${esc(a.views)}</small>${safe(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">Open post</a>` : ''}</span>${tag(show(a))}</div>`).join('')}
-    <div class="bar" style="margin-top:14px"><button data-close>Close</button>${r.acc.some(a => a.link && a.status === 'Posted') ? `<a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(`${r.ep}: ${r.topic}\n` + r.acc.map((a, i) => a.link && a.status === 'Posted' ? `${NAMES[i]}: ${a.link}` : '').filter(Boolean).join('\n')))}">Share links</a>` : ''}</div>`;
+  const posted = r.acc.map((a, i) => safe(a.link) && a.status === 'Posted' ? `${accOf(r, i).name}: ${a.link}` : '').filter(Boolean);
+  $('dlg').innerHTML = `<b style="font-size:19px">${esc(label(r))}</b><small>${esc(S[r.s].name)}, ${esc(r.day)}, ${esc(r.date)}</small>
+    ${r.acc.map((a, i) => `<div class="line"><span>${esc(accOf(r, i).name)}<small>Posting by: ${esc(who(accOf(r, i).by))}</small><small>${esc(a.views)}</small>${safe(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">Open post</a>` : ''}</span>${tag(show(a))}</div>`).join('')}
+    <div class="bar" style="margin:14px 0 0"><button data-close>Close</button>${posted.length ? `<a class="btn wa" target="_blank" rel="noopener" href="${esc(wa(`${S[r.s].name}, ${label(r)}\n${posted.join('\n')}`))}">Share links</a>` : ''}</div>`;
   $('dlg').showModal();
-}
-
-function csv() {
-  const q = s => { s = String(s ?? ''); return '"' + (/^[=+@-]/.test(s) ? "'" + s : s).replace(/"/g, '""') + '"'; };
-  const out = [['Episode', 'Date', 'Topic', ...NAMES.flatMap(n => [n + ' status', n + ' views', n + ' link'])],
-    ...filtered().map(r => [r.ep, r.date, r.topic, ...r.acc.flatMap(a => [show(a), a.n || '', a.link])])];
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['\ufeff' + out.map(x => x.map(q).join(',')).join('\n')], { type: 'text/csv' }));
-  a.download = 'podcast-tracker.csv';
-  a.click();
 }
 
 function page(p) {
@@ -268,17 +264,19 @@ function page(p) {
   scrollTo(0, 0);
 }
 $('nav').onclick = e => { if (e.target.dataset.p) page(e.target.dataset.p); };
-$('cal').onclick = $('list').onclick = e => { const b = e.target.closest('[data-ep]'); if (b) detail(rows[b.dataset.ep]); };
+$('calBox').onclick = $('list').onclick = e => { const b = e.target.closest('[data-k]'); if (b) detail(all[b.dataset.k]); };
+document.querySelectorAll('.pick').forEach(b => {
+  b.onclick = e => { if (e.target.dataset.s) { $('q').value = ''; $('st').value = ''; choose(Number(e.target.dataset.s), true); } };
+});
 $('dlg').onclick = e => { if (e.target === $('dlg') || e.target.dataset.close !== undefined) $('dlg').close(); };
-$('prev').onclick = () => moveCal(-1);
-$('next').onclick = () => moveCal(1);
-$('q').oninput = $('month').onchange = drawList;
-$('st').onchange = () => { if ($('st').value === 'Overdue') $('month').value = ''; drawList(); };
-$('csv').onclick = csv;
+$('prevM').onclick = () => moveCal(-1);
+$('nextM').onclick = () => moveCal(1);
+$('q').oninput = $('month').onchange = () => { if (S.length) drawList(); };
+$('st').onchange = () => { if (!S.length) return; if ($('st').value === 'Overdue') $('month').value = ''; drawList(); };
 $('sync').onclick = load;
 
 page('home');
-try { const c = localStorage.getItem('erData'); if (c) use(JSON.parse(c)); } catch (e) {}
+try { const c = localStorage.getItem('erSeries'); if (c) use(JSON.parse(c)); } catch (e) {}
 load();
 setInterval(load, 300000); // har 5 minute mein refresh
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
