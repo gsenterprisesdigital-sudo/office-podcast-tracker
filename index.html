@@ -76,7 +76,6 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);co
 <nav id="nav"><button data-p="home">Home</button><button data-p="calendar">Calendar</button><button data-p="episodes">Episodes</button><button data-p="team">Team</button><button data-p="stats">Stats</button></nav>
 <dialog id="dlg"></dialog>
 <script>
-// Connect na ho to is line ki jagah apni purani chal rahi line daaliye
 const API = 'https://script.google.com/macros/s/AKfycbzsxaeH0-jpPH4iC5y3NCBdej5dCGYoL-r1bSHoU571DjOBdTxn17cw8z_0-Vzoy_CQFw/exec';
 
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -135,7 +134,7 @@ async function load() {
     try { localStorage.setItem('erSeries', raw); } catch (e) {}
   } catch (e) {
     $('mode').textContent = S.length ? 'Connect nahi hua, pichla data dikh raha hai' : 'Sheet connect nahi hui';
-    if (!S.length) $('cards').innerHTML = `<div class="card"><b>Data load nahi hua</b><small>${esc(e.message)}</small><small>API link aur Apps Script ka New version check kijiye, phir Refresh dabaiye.</small></div>`;
+    if (!S.length) $('cards').innerHTML = `<div class="card"><b>Data load nahi hua</b><small>${esc(e.message)}</small><small>Is message ka screenshot bhejiye.</small></div>`;
   }
 }
 
